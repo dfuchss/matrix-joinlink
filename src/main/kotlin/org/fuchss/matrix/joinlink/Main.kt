@@ -5,11 +5,7 @@ import de.connect2x.lognity.backend.DefaultBackend
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.createTrixnityDefaultModuleFactories
-import de.connect2x.trixnity.clientserverapi.client.MatrixClientAuthProviderData
-import de.connect2x.trixnity.clientserverapi.client.classicLogin
-import de.connect2x.trixnity.clientserverapi.model.authentication.IdentifierType
 import de.connect2x.trixnity.core.model.events.m.room.MemberEventContent
-import io.ktor.http.Url
 import kotlinx.coroutines.runBlocking
 import org.fuchss.matrix.bots.MatrixBot
 import org.fuchss.matrix.bots.command.ChangeUsernameCommand
@@ -17,6 +13,7 @@ import org.fuchss.matrix.bots.command.Command
 import org.fuchss.matrix.bots.command.HelpCommand
 import org.fuchss.matrix.bots.command.LogoutCommand
 import org.fuchss.matrix.bots.command.QuitCommand
+import org.fuchss.matrix.bots.helper.createAuthProviderData
 import org.fuchss.matrix.bots.helper.createCryptoDriverModule
 import org.fuchss.matrix.bots.helper.createMediaStoreModule
 import org.fuchss.matrix.bots.helper.createRepositoriesModule
@@ -86,13 +83,7 @@ internal suspend fun getMatrixClient(config: Config): MatrixClient {
                 createRepositoriesModule(config),
                 createMediaStoreModule(config),
                 createCryptoDriverModule(),
-                MatrixClientAuthProviderData
-                    .classicLogin(
-                        baseUrl = Url(config.baseUrl),
-                        identifier = IdentifierType.User(config.username),
-                        password = config.password,
-                        initialDeviceDisplayName = "${MatrixBot::class.java.`package`.name}-${Random.Default.nextInt()}"
-                    ).getOrThrow()
+                createAuthProviderData(config, "${MatrixBot::class.java.`package`.name}-${Random.Default.nextInt()}")
             ) {
                 modulesFactories = createTrixnityDefaultModuleFactories() + ::joinLinkModule
             }.getOrThrow()

@@ -12,7 +12,7 @@ can invite _JoinLink_ and create an invite link. This link can be shared to my f
 1. Get a matrix account for the bot (e.g., on your own homeserver or on `matrix.org`)
 2. Prepare configuration:
     * Copy `config-sample.json` to `config.json`
-    * Enter `baseUrl` to the matrix server and `username` / `password` for the bot user
+    * Enter `baseUrl` to the matrix server and `username` / `password` for the bot user (leave `password` empty for the OAuth2 device login, see [Login](#login))
     * Set an encryption key. The bot will use this string as key to encrypt the state events.
     * Add yourself (e.g., `@user:matrix.org`) or your homeserver (e.g., `:matrix.org`) to the `users` (empty == allow all). Users can interact with the bot.
     * Add yourself to the `admins` (can't be empty)
@@ -21,6 +21,12 @@ can invite _JoinLink_ and create an invite link. This link can be shared to my f
     * If you run it in docker, you can use a command similar to
       this `docker run -itd -v $LOCAL_PATH_TO_CONFIG:/usr/src/bot/data/config.json:ro ghcr.io/dfuchss/matrixjoinlink`
     * If you want to persist sessions, you should persist the data volume `-v $LOCAL_PATH_TO_DATA:/usr/src/bot/data`
+
+### Login
+
+The bot supports two login methods, selected by the `password` in the configuration:
+* **Password login:** set `password` to the password of the bot account.
+* **OAuth2 device login:** leave `password` empty. This is required on homeservers using the Matrix Authentication Service (e.g., `matrix.org`, `kit.edu`). On first start, the bot logs a URL and a code. Open the URL, log in as the bot account and approve the login. The session is then stored in the data directory and refreshed automatically. You only need to approve again after the data directory is wiped (e.g., after the `logout` command).
 
 ## Configuration Options
 
@@ -32,7 +38,7 @@ The `config.json` file supports the following configuration options:
 |--------|------|-------------|
 | `baseUrl` | String | The base URL of the Matrix server the bot should connect to (e.g., `https://matrix-client.matrix.org`) |
 | `username` | String | The username of the bot's Matrix account |
-| `password` | String | The password of the bot's Matrix account |
+| `password` | String | The password of the bot's Matrix account. Leave empty for the OAuth2 device login (see [Login](#login)) |
 | `admins` | Array of Strings | List of Matrix user IDs that have administrative privileges (e.g., `["@admin:example.org"]`). Cannot be empty |
 | `encryptionKey` | String | A symmetric encryption key used to encrypt state events. Must not be empty. Keep this secure and don't share it |
 

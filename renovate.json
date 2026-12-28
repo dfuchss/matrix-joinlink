@@ -1,13 +1,4 @@
 {
-    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:recommended"
-    ],
-    "packageRules": [
-        {
-            "description": "Bump all kotlinx-serialization artifacts together",
-            "matchPackageNames": ["/^org\\.jetbrains\\.kotlinx:kotlinx-serialization/"],
-            "groupName": "kotlinx-serialization"
-        }
-    ]
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>dfuchss/actions:renovate-preset"]
 }

@@ -1,0 +1,27 @@
+name: security-release
+
+# Starts maven-release.yml when Renovate has merged security updates that are in no release yet, with the shared
+# workflow (dfuchss/actions). If main also holds other unreleased work, it opens an issue instead. A manual run does the
+# same at once; with dry-run it only shows what would happen.
+on:
+  schedule:
+    - cron: '12 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only show what would happen
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+  actions: write
+
+jobs:
+  security-release:
+    uses: dfuchss/actions/.github/workflows/security-release.yml@main
+    with:
+      kind: maven
+      dry-run: ${{ inputs.dry-run || false }}
